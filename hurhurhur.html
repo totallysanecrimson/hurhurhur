@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HURRHURRHURRR</title>
+    <!-- Tailwind CSS for layout and responsive utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for festive and handwritten typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600&family=Mountains+of+Christmas:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Theme & Background */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 30%, #1e3a5f 0%, #0f172a 65%, #060b14 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: white;
+            user-select: none;
+        }
+
+        .font-christmas {
+            font-family: 'Mountains of Christmas', cursive;
+        }
+
+        .font-handwriting {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        /* Falling Snowflakes */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1em;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) translateX(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(110vh) translateX(25px) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        /* Christmas Tree Hover & Glow */
+        .tree-container {
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+        }
+
+        .tree-container:hover {
+            transform: scale(1.03);
+            filter: drop-shadow(0 15px 40px rgba(255, 215, 0, 0.3));
+        }
+
+        .tree-container:active {
+            transform: scale(0.98);
+        }
+
+        /* Twinkling Fairy Lights */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1.1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        .light-1 { animation: twinkle 1.8s infinite ease-in-out; }
+        .light-2 { animation: twinkle 2.4s infinite ease-in-out 0.5s; }
+        .light-3 { animation: twinkle 1.5s infinite ease-in-out 1s; }
+        .light-4 { animation: twinkle 2.1s infinite ease-in-out 0.3s; }
+
+        /* Star Glow */
+        @keyframes starGlow {
+            0%, 100% { filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 0 25px #f59e0b); }
+            50% { filter: drop-shadow(0 0 6px #fde047); }
+        }
+        .star-glow {
+            animation: starGlow 2s infinite ease-in-out;
+        }
+
+        /* Pink Envelope Styles & Pop-in */
+        .envelope-wrapper {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0) translateY(50px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .envelope-wrapper.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .envelope {
+            position: relative;
+            width: 280px;
+            height: 190px;
+            background: #f472b6;
+            border-radius: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(244, 114, 182, 0.4);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .envelope {
+                width: 320px;
+                height: 210px;
+            }
+        }
+
+        .envelope:hover {
+            transform: translateY(-6px) scale(1.02);
+        }
+
+        /* Envelope Flaps using CSS Borders */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 140px solid transparent;
+            border-right: 140px solid transparent;
+            border-top: 105px solid #ec4899;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+            z-index: 4;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            border-left: 140px solid #f9a8d4;
+            border-right: 140px solid #f9a8d4;
+            border-bottom: 100px solid #fbcfe8;
+            border-top: 90px solid transparent;
+            z-index: 3;
+            border-radius: 0 0 10px 10px;
+        }
+
+        @media (min-width: 640px) {
+            .envelope::before {
+                border-left-width: 160px;
+                border-right-width: 160px;
+                border-top-width: 115px;
+            }
+            .envelope::after {
+                border-left-width: 160px;
+                border-right-width: 160px;
+                border-bottom-width: 110px;
+                border-top-width: 100px;
+            }
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        /* Wax Seal Heart */
+        .heart-seal {
+            position: absolute;
+            top: 90px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            font-size: 32px;
+            filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25));
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        @media (min-width: 640px) {
+            .heart-seal {
+                top: 102px;
+            }
+        }
+
+        .envelope.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0);
+        }
+
+        /* Letter Modal */
+        .letter-modal {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: scale(0.4) translateY(80px);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .letter-modal.show {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Bursting Flower Particle */
+        .flower-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 28px;
+            transform: translate(-50%, -50%);
+            will-change: transform, opacity;
+        }
+
+        /* Side Bouquet Animation */
+        .bouquet-container {
+            transition: all 0.9s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform: translateX(120%) rotate(15deg) scale(0.5);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .bouquet-container.show {
+            transform: translateX(0) rotate(-4deg) scale(1);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .bouquet-container:hover {
+            transform: translateX(0) rotate(0deg) scale(1.06);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3.5s ease-in-out infinite;
+        }
+
+        /* Custom scrollbar for long letters */
+        #letter-card::-webkit-scrollbar {
+            width: 6px;
+        }
+        #letter-card::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        #letter-card::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen p-4 sm:p-6">
+
+    <!-- Container for dynamically generated snowflakes -->
+    <div id="snow-container" class="fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Header Instruction -->
+    <header class="text-center z-10 mb-4 sm:mb-6">
+        <h1 class="font-christmas text-4xl sm:text-5xl md:text-6xl text-yellow-200 drop-shadow-lg tracking-wide">
+            Merry Christmas!
+        </h1>
+        <p id="instruction-text" class="mt-2 text-pink-200 text-sm sm:text-base font-medium bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full inline-block border border-white/20">
+            ✨ Click the Christmas tree for a surprise ✨
+        </p>
+    </header>
+
+    <!-- Main Interactive Stage -->
+    <main class="relative z-10 flex flex-col items-center justify-center w-full max-w-5xl">
+
+        <!-- Interactive SVG Christmas Tree -->
+        <div id="christmas-tree" class="tree-container w-64 sm:w-80 md:w-96" role="button" aria-label="Click the Christmas tree">
+            <svg viewBox="0 0 300 380" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Ground Shadow -->
+                <ellipse cx="150" cy="355" rx="95" ry="18" fill="rgba(0,0,0,0.4)" />
+
+                <!-- Tree Trunk -->
+                <rect x="130" y="305" width="40" height="50" rx="4" fill="#5d4037" />
+                <rect x="138" y="305" width="12" height="50" fill="#795548" opacity="0.5" />
+
+                <!-- Wrapped Gifts under the tree -->
+                <g transform="translate(80, 320)">
+                    <rect width="38" height="32" rx="3" fill="#ec4899" />
+                    <rect x="16" width="6" height="32" fill="#fde047" />
+                    <rect y="13" width="38" height="6" fill="#fde047" />
+                </g>
+                <g transform="translate(182, 326)">
+                    <rect width="32" height="26" rx="3" fill="#3b82f6" />
+                    <rect x="13" width="6" height="26" fill="#f8fafc" />
+                    <rect y="10" width="32" height="6" fill="#f8fafc" />
+                </g>
+
+                <!-- Bottom Foliage Tier -->
+                <polygon points="150,165 40,310 260,310" fill="#15803d" stroke="#14532d" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="150,165 150,310 260,310" fill="#166534" opacity="0.45"/>
+
+                <!-- Middle Foliage Tier -->
+                <polygon points="150,100 62,230 238,230" fill="#16a34a" stroke="#15803d" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="150,100 150,230 238,230" fill="#15803d" opacity="0.4"/>
+
+                <!-- Top Foliage Tier -->
+                <polygon points="150,40 88,150 212,150" fill="#22c55e" stroke="#16a34a" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="150,40 150,150 212,150" fill="#16a34a" opacity="0.35"/>
+
+                <!-- Tinsel Garlands -->
+                <path d="M 110 115 Q 150 138 190 115" fill="none" stroke="#fde047" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+                <path d="M 85 190 Q 150 225 215 190" fill="none" stroke="#f9a8d4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 7"/>
+                <path d="M 60 270 Q 150 315 240 270" fill="none" stroke="#fde047" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="2 8"/>
+
+                <!-- Ornaments / Baubles -->
+                <circle cx="130" cy="110" r="6" fill="#f43f5e" />
+                <circle cx="172" cy="128" r="5" fill="#fbbf24" />
+                <circle cx="115" cy="180" r="7" fill="#60a5fa" />
+                <circle cx="185" cy="175" r="7" fill="#f472b6" />
+                <circle cx="152" cy="200" r="6" fill="#fbbf24" />
+                <circle cx="95" cy="260" r="8" fill="#f43f5e" />
+                <circle cx="140" cy="275" r="8" fill="#f472b6" />
+                <circle cx="200" cy="265" r="8" fill="#60a5fa" />
+                <circle cx="172" cy="245" r="6" fill="#a855f7" />
+                <circle cx="122" cy="238" r="6" fill="#fbbf24" />
+
+                <!-- Twinkling Fairy Lights -->
+                <circle cx="150" cy="80" r="4.5" fill="#fef08a" class="light-1"/>
+                <circle cx="120" cy="145" r="4.5" fill="#fbcfe8" class="light-2"/>
+                <circle cx="182" cy="145" r="4.5" fill="#fef08a" class="light-3"/>
+                <circle cx="140" cy="168" r="4" fill="#93c5fd" class="light-4"/>
+                <circle cx="90" cy="220" r="4.5" fill="#fef08a" class="light-2"/>
+                <circle cx="210" cy="220" r="4.5" fill="#fbcfe8" class="light-1"/>
+                <circle cx="70" cy="295" r="5" fill="#fef08a" class="light-3"/>
+                <circle cx="150" cy="295" r="5" fill="#fbcfe8" class="light-4"/>
+                <circle cx="230" cy="295" r="5" fill="#93c5fd" class="light-2"/>
+
+                <!-- Glowing Star Topper -->
+                <g class="star-glow" transform="translate(150, 38)">
+                    <polygon points="0,-24 7,-7 25,-7 10,4 16,22 0,11 -16,22 -10,4 -25,-7 -7,-7" fill="#fde047" stroke="#f59e0b" stroke-width="1.5"/>
+                </g>
+            </svg>
+        </div>
+
+    </main>
+
+    <!-- Pink Envelope Overlay -->
+    <div id="envelope-modal" class="fixed inset-0 z-30 flex items-center justify-center bg-black/40 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="envelope-wrapper" class="envelope-wrapper flex flex-col items-center">
+            <p class="mb-4 text-pink-100 font-medium text-sm sm:text-base bg-pink-600/80 px-4 py-1.5 rounded-full shadow-lg animate-bounce">
+                💌 Click the pink envelope to open it!
+            </p>
+            <div id="pink-envelope" class="envelope" role="button" aria-label="Open pink envelope">
+                <div class="heart-seal">💖</div>
+                <div class="absolute bottom-3 left-0 right-0 text-center z-10 text-pink-900/70 font-handwriting text-lg pointer-events-none">
+                    For Someone Special
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Letter Modal Overlay -->
+    <div id="letter-overlay" class="fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-500">
+        <div id="letter-card" class="letter-modal relative w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-[#fff9f2] text-slate-800 rounded-2xl shadow-2xl border-4 border-pink-300 p-6 sm:p-10">
+            <!-- Decorative Corner Florals -->
+            <span class="absolute top-2 left-3 text-2xl opacity-70 pointer-events-none">🌸</span>
+            <span class="absolute top-2 right-3 text-2xl opacity-70 pointer-events-none">🌺</span>
+            <span class="absolute bottom-2 left-3 text-2xl opacity-70 pointer-events-none">🌷</span>
+            <span class="absolute bottom-2 right-3 text-2xl opacity-70 pointer-events-none">💐</span>
+
+            <!-- Close Letter Button -->
+            <button id="close-letter-btn" class="sticky top-0 float-right z-10 w-8 h-8 flex items-center justify-center rounded-full bg-pink-100 hover:bg-pink-200 text-pink-600 font-bold transition-colors cursor-pointer" title="Close letter">
+                ✕
+            </button>
+
+            <div class="text-center mt-2">
+                <h2 class="font-handwriting text-3xl sm:text-4xl text-pink-600 font-bold mb-4">
+                    Merry Christmas, my love!
+                </h2>
+                <div class="w-16 h-0.5 bg-pink-300 mx-auto mb-5 rounded-full"></div>
+                <div class="text-left space-y-4 text-base sm:text-lg text-slate-700 leading-relaxed px-1 sm:px-4">
+                    <p>
+                        I just wanted to take a moment today to write you this message and remind you how truly special you are to me. Of all the gifts anyone could ever ask for this season, having you in my life is easily the greatest one I’ve ever received.
+                    </p>
+                    <p>
+                        Thank you for being you—for your kindness, your patience, your laugh, and the way you somehow make even my most ordinary days feel brighter just by being there. I appreciate every single thing you do, even the little things you might not realize I notice. Thank you for staying by my side, for understanding me, for supporting me, and for loving me the way you do. I don't think I say it enough, so please know that I am endlessly grateful for you.
+                    </p>
+                    <p>
+                        Looking back on this year, so many of my favorite memories have you in them. Every conversation, every joke, every moment we’ve spent together means the world to me. And as we celebrate this Christmas, my biggest wish is that this is just one of many more to come. I hope we get to spend countless more memories, more laughs, more adventures, and so many more Christmases together in the years ahead.
+                    </p>
+                    <p>
+                        Merry Christmas once again. I appreciate you more than words can say, and I love you so much. Always here for you.
+                    </p>
+                </div>
+                <p class="font-handwriting text-2xl sm:text-3xl text-pink-500 font-bold text-right pr-2 mt-6">
+                    With love, Always ❤️
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Flower Bouquet at the Side (Appears after clicking the envelope) -->
+    <div id="side-bouquet" class="bouquet-container fixed bottom-4 right-3 sm:bottom-8 sm:right-8 z-50 flex flex-col items-center">
+        <div class="animate-float flex flex-col items-center">
+            <!-- Custom SVG Flower Bouquet -->
+            <svg viewBox="0 0 180 220" class="w-36 sm:w-48 md:w-56 h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                <!-- Back Greenery / Leaves -->
+                <path d="M90,130 Q50,80 35,45 Q75,65 90,130 Z" fill="#15803d"/>
+                <path d="M90,130 Q130,80 145,45 Q105,65 90,130 Z" fill="#166534"/>
+                <path d="M90,130 Q40,105 20,85 Q65,90 90,130 Z" fill="#22c55e"/>
+                <path d="M90,130 Q140,105 160,85 Q115,90 90,130 Z" fill="#16a34a"/>
+
+                <!-- Wrapping Paper Back -->
+                <polygon points="35,105 145,105 105,210 75,210" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2"/>
+
+                <!-- Flowers Cluster -->
+                <!-- Center Rose -->
+                <g transform="translate(90, 62)">
+                    <circle r="22" fill="#e11d48"/>
+                    <circle r="15" fill="#fb7185"/>
+                    <circle r="9" fill="#f43f5e"/>
+                    <circle r="4" fill="#ffe4e6"/>
+                </g>
+                <!-- Left Pink Flower -->
+                <g transform="translate(56, 78)">
+                    <circle cx="-10" cy="-6" r="11" fill="#f472b6"/>
+                    <circle cx="10" cy="-6" r="11" fill="#f472b6"/>
+                    <circle cx="-10" cy="8" r="11" fill="#f472b6"/>
+                    <circle cx="10" cy="8" r="11" fill="#f472b6"/>
+                    <circle cx="0" cy="-12" r="11" fill="#f472b6"/>
+                    <circle cx="0" cy="0" r="8" fill="#fde047"/>
+                </g>
+                <!-- Right Sunflower / Daisy -->
+                <g transform="translate(124, 78)">
+                    <circle cx="-10" cy="-6" r="10" fill="#facc15"/>
+                    <circle cx="10" cy="-6" r="10" fill="#facc15"/>
+                    <circle cx="-10" cy="8" r="10" fill="#facc15"/>
+                    <circle cx="10" cy="8" r="10" fill="#facc15"/>
+                    <circle cx="0" cy="-12" r="10" fill="#facc15"/>
+                    <circle cx="0" cy="0" r="7" fill="#78350f"/>
+                </g>
+                <!-- Top Left Lavender Bloom -->
+                <g transform="translate(68, 42)">
+                    <circle r="13" fill="#c084fc"/>
+                    <circle cx="0" cy="0" r="5" fill="#fef08a"/>
+                </g>
+                <!-- Top Right White/Pink Bloom -->
+                <g transform="translate(114, 44)">
+                    <circle r="13" fill="#fbcfe8"/>
+                    <circle cx="0" cy="0" r="5" fill="#fb7185"/>
+                </g>
+                <!-- Lower Front Accent Flowers -->
+                <g transform="translate(88, 95)">
+                    <circle r="12" fill="#f9a8d4"/>
+                    <circle r="4" fill="#fde047"/>
+                </g>
+
+                <!-- Wrapping Paper Front Folds -->
+                <polygon points="30,115 95,145 105,212 75,212" fill="#fbcfe8" stroke="#f472b6" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="150,115 85,145 75,212 105,212" fill="#f9a8d4" stroke="#ec4899" stroke-width="2" stroke-linejoin="round"/>
+
+                <!-- Satin Ribbon Bow -->
+                <g transform="translate(90, 168)">
+                    <path d="M0,0 C-22,-18 -32,8 -10,12 Z" fill="#e11d48"/>
+                    <path d="M0,0 C22,-18 32,8 10,12 Z" fill="#e11d48"/>
+                    <path d="M-4,6 L-18,34 L-6,28 Z" fill="#be123c"/>
+                    <path d="M4,6 L18,34 L6,28 Z" fill="#be123c"/>
+                    <circle r="7" fill="#fb7185" stroke="#be123c" stroke-width="1.5"/>
+                </g>
+            </svg>
+            <div class="bg-white/90 backdrop-blur-sm text-pink-600 font-handwriting text-lg font-bold px-3 py-0.5 rounded-full shadow-md border border-pink-200 -mt-2">
+                A bouquet for you 💐
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Wait for DOM to load
+        document.addEventListener('DOMContentLoaded', () => {
+            const snowContainer = document.getElementById('snow-container');
+            const tree = document.getElementById('christmas-tree');
+            const envelopeModal = document.getElementById('envelope-modal');
+            const envelopeWrapper = document.getElementById('envelope-wrapper');
+            const pinkEnvelope = document.getElementById('pink-envelope');
+            const letterOverlay = document.getElementById('letter-overlay');
+            const letterCard = document.getElementById('letter-card');
+            const closeLetterBtn = document.getElementById('close-letter-btn');
+            const sideBouquet = document.getElementById('side-bouquet');
+            const instructionText = document.getElementById('instruction-text');
+
+            let isEnvelopeOpened = false;
+
+            // 1. Generate Falling Snowflakes
+            function createSnowflakes() {
+                const snowflakeCount = 35;
+                const symbols = ['❄', '❅', '❆', '•'];
+
+                for (let i = 0; i < snowflakeCount; i++) {
+                    const flake = document.createElement('div');
+                    flake.classList.add('snowflake');
+                    flake.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    flake.style.left = `${Math.random() * 100}vw`;
+                    flake.style.fontSize = `${Math.random() * 12 + 10}px`;
+                    flake.style.animationDuration = `${Math.random() * 6 + 6}s`;
+                    flake.style.animationDelay = `${Math.random() * 5}s`;
+                    snowContainer.appendChild(flake);
+                }
+            }
+            createSnowflakes();
+
+            // 2. Flower Burst Effect from Envelope
+            function burstFlowers(originX, originY) {
+                const flowers = ['🌸', '🌹', '🌺', '🌷', '🌻', '🌼', '💐', '🏵️', '🪷'];
+                const count = 38;
+
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('flower-particle');
+                    particle.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+                    particle.style.left = `${originX}px`;
+                    particle.style.top = `${originY}px`;
+                    particle.style.fontSize = `${Math.random() * 20 + 22}px`;
+
+                    document.body.appendChild(particle);
+
+                    // Random burst angle and velocity
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                    const distance = Math.random() * 260 + 110;
+                    const destX = Math.cos(angle) * distance;
+                    const destY = Math.sin(angle) * distance - 70; // Slight upward bias
+                    const rotation = (Math.random() - 0.5) * 720;
+                    const duration = Math.random() * 700 + 900;
+
+                    // Animate using Web Animations API for silky smoothness
+                    const animation = particle.animate([
+                        {
+                            transform: 'translate(-50%, -50%) scale(0.2) rotate(0deg)',
+                            opacity: 1
+                        },
+                        {
+                            transform: `translate(calc(-50% + ${destX}px), calc(-50% + ${destY}px)) scale(1.15) rotate(${rotation * 0.6}deg)`,
+                            opacity: 1,
+                            offset: 0.6
+                        },
+                        {
+                            transform: `translate(calc(-50% + ${destX * 1.15}px), calc(-50% + ${destY + 140}px)) scale(0.6) rotate(${rotation}deg)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: duration,
+                        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                        fill: 'forwards'
+                    });
+
+                    // Remove element from DOM after animation ends
+                    animation.onfinish = () => particle.remove();
+                }
+            }
+
+            // 3. Clicking the Christmas Tree -> Pop out Pink Envelope
+            tree.addEventListener('click', () => {
+                isEnvelopeOpened = false;
+                pinkEnvelope.classList.remove('open');
+
+                envelopeModal.classList.remove('opacity-0', 'pointer-events-none');
+                setTimeout(() => {
+                    envelopeWrapper.classList.add('show');
+                }, 50);
+
+                instructionText.textContent = "💌 Open your pink envelope!";
+            });
+
+            // 4. Clicking the Pink Envelope -> Burst Flowers, Show Letter & Side Bouquet
+            pinkEnvelope.addEventListener('click', () => {
+                if (isEnvelopeOpened) return;
+                isEnvelopeOpened = true;
+
+                // Calculate center of the envelope for the flower burst
+                const rect = pinkEnvelope.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+
+                // Open the envelope flap
+                pinkEnvelope.classList.add('open');
+
+                // Trigger flower burst
+                burstFlowers(centerX, centerY);
+
+                // After a brief moment, hide envelope modal and pop out the letter + side bouquet
+                setTimeout(() => {
+                    envelopeWrapper.classList.remove('show');
+                    envelopeModal.classList.add('opacity-0', 'pointer-events-none');
+
+                    letterOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                    letterCard.classList.add('show');
+
+                    // Slide in the flower bouquet on the side
+                    sideBouquet.classList.add('show');
+
+                    instructionText.textContent = "💐 Click the tree anytime to replay!";
+                }, 550);
+            });
+
+            // 5. Close Letter Button (keeps the bouquet on the side)
+            closeLetterBtn.addEventListener('click', () => {
+                letterCard.classList.remove('show');
+                setTimeout(() => {
+                    letterOverlay.classList.add('opacity-0', 'pointer-events-none');
+                }, 300);
+            });
+
+            // Allow closing letter by clicking outside the card
+            letterOverlay.addEventListener('click', (e) => {
+                if (e.target === letterOverlay) {
+                    closeLetterBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
